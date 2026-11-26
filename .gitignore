@@ -1,0 +1,19 @@
+# Unreal: generated per machine
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/*/FileOpenOrder/
+Content/Developers/
+*.sln
+*.code-workspace
+
+# Python
+__pycache__/
+*.pyc
+
+# Voice auditions that did not make it into the game
+SourceAssets/Audio/audition/
+
+# Private notes for the local agent (remote machines, cleanup)
+CLAUDE.local.md

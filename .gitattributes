@@ -1,0 +1,9 @@
+* text=auto
+*.uasset binary
+*.umap binary
+*.glb binary
+*.hdr binary
+*.exr binary
+*.wav binary
+*.otf binary
+*.sh text eol=lf
