@@ -1,0 +1,8 @@
+# Project config for Codex CLI. Codex only applies it after you mark this folder as trusted.
+[mcp_servers.unreal]
+url = "http://127.0.0.1:8765/mcp"
+
+[mcp_servers.blender]
+command = "uvx"
+args = ["mcp-for-blender"]
+env = { DISABLE_TELEMETRY = "true" }
