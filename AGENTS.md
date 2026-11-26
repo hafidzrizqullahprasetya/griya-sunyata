@@ -11,7 +11,7 @@ Path di bawah memakai lokasi di PC pengembang (Linux). Sesuaikan dengan mesinmu:
 | Komponen | Lokasi / cara |
 |---|---|
 | Engine | UE 5.8.4 Installed Build (binary Linux saja), default `~/UnrealEngine/UE_5.8`, atau set `UE_ROOT` |
-| Launch editor | `Scripts/ue.sh [uproject]`. Mengaktifkan ModelContextProtocol, EditorToolset, VibeUE lewat flag (sengaja di luar `.uproject` supaya PC Windows teman tidak terpengaruh), MCP di port **8765**, memasang profil performa `-execcmds`. `UE_PROFILE=0` melewati profil itu, wajib saat menguji tingkat Grafis. |
+| Launch editor | `Scripts/ue.sh [uproject]` (Linux, macOS) atau `Scripts\ue.bat` (Windows). Mengaktifkan ModelContextProtocol, EditorToolset, dan VibeUE (kalau terpasang) lewat flag, sengaja di luar `.uproject` supaya anggota tanpa plugin itu tetap bisa membuka proyek. MCP di port **8765** (`UE_MCP_PORT`). Di Linux `ue.sh` memasang profil performa `-execcmds`; `UE_PROFILE=0` melewati profil itu, wajib saat menguji tingkat Grafis. |
 | Launch tanpa user | `setsid nohup Scripts/ue.sh > <log> 2>&1 &`, MCP siap setelah sekitar 40 detik |
 | VibeUE | Plugin engine di `Engine/Plugins/Marketplace/VibeUE`, source https://github.com/kevinpbuckley/VibeUE |
 | Blender | 5.3.0, addon "MCP for Blender" (https://github.com/ahujasid/blender-mcp), server 127.0.0.1:9876 |

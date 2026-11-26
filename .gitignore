@@ -17,3 +17,6 @@ SourceAssets/Audio/audition/
 
 # Private notes for the local agent (remote machines, cleanup)
 CLAUDE.local.md
+
+# VibeUE cloned into the project for local use (install it in the engine instead, see README)
+Plugins/VibeUE/
