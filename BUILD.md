@@ -80,6 +80,7 @@ PC Windows dengan RAM 6 GB butuh sekitar 40 menit untuk cook pertama. Cook berik
 - Xcode 26 tidak membawa compiler shader Metal. Pasang sekali dengan `xcodebuild -downloadComponent MetalToolchain`.
 - UAT melaporkan arsip gagal ("Unable to find the expected application ... for achiving") padahal build berhasil. Aplikasinya ada di `Saved/StagedBuilds/Mac/GriyaSunyata-Mac-Shipping.app`.
 - DMG dibuat dengan `ditto` (menjaga tanda tangan) lalu `hdiutil create -format UDZO`.
+- `DefaultEngine.ini` harus menargetkan `SF_METAL_SM5` dan `SF_METAL_SM6`. Unreal hanya memakai SM6 di Apple M2 ke atas dengan macOS 15+. Mac M1 turun ke SM5, jadi build tanpa SM5 gagal dibuka di M1.
 
 Hasilnya `GriyaSunyata_Mac.dmg` (sekitar 630 MB): aplikasi universal (Intel dan Apple Silicon), tanda tangan ad-hoc, butuh macOS 14 ke atas. Karena tidak ditandatangani Apple, saat pertama dibuka: klik kanan aplikasinya, pilih **Open**, lalu **Open** lagi. Kalau tetap ditolak: **System Settings, Privacy & Security, Open Anyway**.
 
