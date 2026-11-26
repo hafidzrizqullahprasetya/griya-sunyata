@@ -4,23 +4,25 @@ Game horor escape room first-person, dibuat dengan Unreal Engine 5.8 memakai Blu
 
 Kamu terjebak di Griya Sunyata, rumah Indis yang selesai dibangun tahun 1928 dan ditinggalkan sejak 1988, saat hujan badai. Berbekal senter, kamu membaca surat dan catatan harian, memecahkan teka-teki dari ruang ke ruang, dan mencari jalan keluar sebelum lonceng tengah malam berdentang. Sementara itu kuntilanak penghuni rumah muncul di lorong dan kamar, dan kewarasanmu terus terkikis.
 
-Isi repo ini:
+Panduan di repo ini:
 
-- [Mainkan game](#mainkan-game): unduh build jadi untuk Windows, Linux, atau macOS
-- [Buka proyek di Unreal](#buka-proyek-di-unreal): untuk mengubah level, Blueprint, atau aset
-- [Pakai agent AI](#pakai-agent-ai-claude-code-codex-gemini-cli-dll): Claude Code, Codex, Gemini CLI, dan agent lain yang mendukung MCP
+- [Mainkan game](#mainkan-game): unduh build jadi
+- Panduan per sistem operasi: [Windows](#windows), [macOS](#macos), [Linux](#linux). Masing-masing berisi cara main, membuka proyek di Unreal, menyalakan MCP, dan memasang agent
+- [Hubungkan agent AI](#hubungkan-agent-ai): Claude Code, Codex, Gemini CLI, Cursor, Copilot, dan agent lain yang mendukung MCP
 
 ## Mainkan game
 
-Unduh dari halaman [Releases](https://github.com/hafidzrizqullahprasetya/griya-sunyata/releases/latest).
+Unduh dari halaman [Releases](https://github.com/hafidzrizqullahprasetya/griya-sunyata/releases/latest):
 
-| Sistem | File | Cara memasang |
-|---|---|---|
-| Windows 10/11 64-bit | `GriyaSunyata_Setup.exe` | Jalankan installer. SmartScreen akan memperingatkan karena file tidak ditandatangani: klik **More info**, lalu **Run anyway**. Installer memasang untuk akun kamu saja (tanpa hak admin) dan membuat shortcut di desktop dan Start Menu. |
-| Linux x86_64 | `GriyaSunyata_Linux.tar.gz` | `tar xzf GriyaSunyata_Linux.tar.gz`, lalu `cd GriyaSunyata_Linux && ./GriyaSunyata.sh`. Butuh driver GPU dengan Vulkan. |
-| macOS 14 ke atas | `GriyaSunyata_Mac.dmg` | Buka DMG dan seret aplikasinya ke Applications. Karena tidak ditandatangani Apple, buka pertama kali dengan klik kanan, **Open**, lalu **Open** lagi. Kalau masih ditolak: **System Settings, Privacy & Security, Open Anyway**. |
+| Sistem | File |
+|---|---|
+| Windows 10/11 64-bit | `GriyaSunyata_Setup.exe` |
+| macOS 14 ke atas (Intel dan Apple Silicon) | `GriyaSunyata_Mac.dmg` |
+| Linux x86_64 | `GriyaSunyata_Linux.tar.gz` |
 
-Status pengujian: build Linux sudah dimainkan sampai tamat. Build Windows dan macOS sudah dibuat tetapi belum pernah dimainkan di mesin lain. Mac dengan GPU lama (Metal 2, misalnya Intel Iris Pro) ditolak oleh Unreal 5.8. Kalau ada masalah, buka [Issue](https://github.com/hafidzrizqullahprasetya/griya-sunyata/issues) dan sebutkan OS serta GPU kamu.
+Langkah memasang ada di panduan per OS di bawah. Ketiga file tidak ditandatangani, jadi Windows dan macOS akan memperingatkan saat pertama dibuka.
+
+Status pengujian: build Linux sudah dimainkan sampai tamat. Build Windows dan macOS sudah dibuat tetapi belum pernah dimainkan di mesin lain. Kalau ada masalah, buka [Issue](https://github.com/hafidzrizqullahprasetya/griya-sunyata/issues) dan sebutkan OS serta GPU kamu.
 
 ### Kontrol
 
@@ -38,59 +40,165 @@ Status pengujian: build Linux sudah dimainkan sampai tamat. Build Windows dan ma
 
 Gamepad sudah dipetakan (senter di tombol Y), tetapi belum diuji dengan gamepad sungguhan.
 
-### Grafis
+### Grafis dan progres
 
-Menu **Pengaturan** punya empat tingkat **Grafis**: Rendah, Sedang, Tinggi, Ultra. Saat pertama dibuka, game mulai dari Rendah, mengukur FPS di menu utama, lalu naik satu tingkat selama FPS masih jauh di atas 60. Di laptop pengembang (Ryzen 5 5600G, grafis terintegrasi Vega 7) tingkat Rendah berjalan sekitar 70 FPS pada 1920x1080. Tingkat lain belum diukur di PC lain. Kalau layar membatasi FPS (vsync), naikkan tingkatnya sendiri lewat menu.
+Menu **Pengaturan** punya empat tingkat **Grafis**: Rendah, Sedang, Tinggi, Ultra. Saat pertama dibuka, game mulai dari Rendah, mengukur FPS di menu utama, lalu naik satu tingkat selama FPS masih jauh di atas 60. Di laptop pengembang (Ryzen 5 5600G, grafis terintegrasi Vega 7, Linux) tingkat Rendah berjalan sekitar 70 FPS pada 1920x1080. Tingkat lain belum diukur di PC lain. Kalau layar membatasi FPS (vsync), naikkan tingkatnya sendiri lewat menu.
 
 Progres tersimpan otomatis di dua checkpoint (ruang kerja dan lorong). Pilih **Lanjutkan** di menu utama untuk melanjutkan.
 
-## Buka proyek di Unreal
+## Windows
 
-### Yang perlu dipasang
+### Main
 
-| Kebutuhan | Keterangan |
+1. Unduh `GriyaSunyata_Setup.exe` dari Releases, lalu jalankan.
+2. SmartScreen menampilkan "Windows protected your PC" karena file tidak ditandatangani. Klik **More info**, lalu **Run anyway**.
+3. Installer memasang untuk akun kamu saja (tanpa hak admin) dan membuat shortcut di desktop dan Start Menu. Uninstall lewat **Settings, Apps**.
+
+### Buka proyek di Unreal
+
+1. Pasang [Epic Games Launcher](https://store.epicgames.com/download), lalu di tab **Unreal Engine, Library** pasang versi **5.8**.
+2. Pasang Git (`winget install Git.Git`), lalu clone repo:
+
+   ```powershell
+   git clone https://github.com/hafidzrizqullahprasetya/griya-sunyata.git
+   cd griya-sunyata
+   ```
+
+3. Klik dua kali `GriyaSunyata.uproject`. Pembukaan pertama lama karena shader dikompilasi. Kalau muncul pesan "proyek berkode, perlu Visual Studio", pastikan plugin `GameplayStateTree` masih nonaktif di `GriyaSunyata.uproject`.
+
+### Nyalakan MCP untuk agent
+
+1. Opsional: pasang plugin [VibeUE](https://github.com/kevinpbuckley/VibeUE) dari Fab lewat Epic Games Launcher (**Install to Engine**). Versi Fab sudah terkompilasi. Jangan clone VibeUE ke folder `Plugins/` proyek, karena proyek lalu butuh Visual Studio untuk kompilasi.
+2. Tutup editor, lalu buka lewat launcher repo (klik dua kali, atau dari terminal):
+
+   ```powershell
+   Scripts\ue.bat
+   ```
+
+   Kalau engine tidak di `C:\Program Files\Epic Games\UE_5.8`, set lokasinya dulu: `set UE_ROOT=D:\Epic Games\UE_5.8`.
+3. Tunggu sekitar 40 detik sampai server MCP siap di `http://127.0.0.1:8765/mcp`.
+
+### Pasang alat untuk agent (PowerShell)
+
+| Alat | Perintah |
 |---|---|
-| Unreal Engine 5.8 | Dari Epic Games Launcher (Windows, macOS) atau Installed Build (Linux). Proyek dibuat di 5.8.4 |
-| Git | Untuk clone repo. Git LFS tidak diperlukan: tidak ada file di atas 50 MB |
-| Blender 5.3 | Opsional, hanya untuk membangun ulang model dari `Scripts/blender/` |
-| Python 3 | Opsional, untuk script tekstur dan audio di `Scripts/` |
+| uv (untuk Blender MCP) | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
+| Node.js 20+ (untuk Gemini CLI) | `winget install OpenJS.NodeJS.LTS` |
+| Claude Code | `irm https://claude.ai/install.ps1 \| iex` |
+| Codex CLI | `powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 \| iex"` |
+| Gemini CLI | `npm install -g @google/gemini-cli` |
+| Blender 5.3 (opsional) | Unduh dari [blender.org](https://www.blender.org/download/) |
 
-### Langkah
+Tutup dan buka lagi terminal setelah memasang, supaya PATH terbaca. Lanjutkan ke [Hubungkan agent AI](#hubungkan-agent-ai).
+
+## macOS
+
+### Main
+
+1. Unduh `GriyaSunyata_Mac.dmg` dari Releases, buka, lalu seret aplikasinya ke **Applications**.
+2. Buka pertama kali dengan klik kanan aplikasinya, pilih **Open**, lalu **Open** lagi. Kalau masih ditolak: **System Settings, Privacy & Security**, gulir ke bawah, klik **Open Anyway**.
+3. Butuh macOS 14 atau lebih baru. Mac dengan GPU lama (Metal 2, misalnya Intel Iris Pro di MacBook Pro 2015) ditolak oleh Unreal 5.8 dan game tidak bisa jalan.
+
+### Buka proyek di Unreal
+
+1. Pasang Xcode dari App Store dan buka sekali supaya komponennya terpasang. Kalau memakai Xcode 26, pasang juga compiler shader Metal: `xcodebuild -downloadComponent MetalToolchain`.
+2. Pasang [Epic Games Launcher](https://store.epicgames.com/download), lalu pasang Unreal Engine **5.8**. Launcher baru hanya untuk Apple Silicon; di Mac Intel pakai launcher lama (universal).
+3. Pasang alat dasar dengan [Homebrew](https://brew.sh), lalu clone repo:
+
+   ```bash
+   brew install git uv node
+   git clone https://github.com/hafidzrizqullahprasetya/griya-sunyata.git
+   cd griya-sunyata
+   ```
+
+4. Klik dua kali `GriyaSunyata.uproject`.
+
+### Nyalakan MCP untuk agent
+
+1. Opsional: pasang VibeUE dari Fab lewat Epic Games Launcher (**Install to Engine**).
+2. Tutup editor, lalu buka lewat launcher repo:
+
+   ```bash
+   Scripts/ue.sh
+   ```
+
+   Lokasi default engine adalah `/Users/Shared/Epic Games/UE_5.8`. Kalau berbeda: `UE_ROOT="/path/UE_5.8" Scripts/ue.sh`.
+3. Tunggu sekitar 40 detik sampai server MCP siap di `http://127.0.0.1:8765/mcp`.
+
+### Pasang alat untuk agent
+
+| Alat | Perintah |
+|---|---|
+| Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` |
+| Codex CLI | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` |
+| Gemini CLI | `brew install gemini-cli` |
+| Blender 5.3 (opsional) | Unduh dari [blender.org](https://www.blender.org/download/) |
+
+uv dan Node.js sudah terpasang dari langkah `brew install` di atas. Lanjutkan ke [Hubungkan agent AI](#hubungkan-agent-ai).
+
+## Linux
+
+### Main
 
 ```bash
-git clone https://github.com/hafidzrizqullahprasetya/griya-sunyata.git
-cd griya-sunyata
+tar xzf GriyaSunyata_Linux.tar.gz
+cd GriyaSunyata_Linux
+./GriyaSunyata.sh
 ```
 
-Lalu buka `GriyaSunyata.uproject` dengan UE 5.8. Pembukaan pertama memakan waktu lama karena shader dikompilasi. Peta awal editor adalah `Lvl_GriyaSunyata`; game dimulai dari `Lvl_MainMenu`. Tekan **Play** untuk mencoba di editor.
+Butuh driver GPU dengan Vulkan (Mesa RADV untuk AMD, driver proprietary untuk NVIDIA). Cek dengan `vulkaninfo --summary` dari paket `vulkan-tools`. Pengaturan dan save game tersimpan di `~/.config/Epic/GriyaSunyata/`.
 
-Di Linux, `Scripts/ue.sh` membuka editor sekaligus menyalakan server MCP untuk agent (lihat bagian berikutnya). Lokasi engine diatur lewat `UE_ROOT`:
+### Buka proyek di Unreal
 
-```bash
-UE_ROOT=~/UnrealEngine/UE_5.8 Scripts/ue.sh
-```
+1. Unduh Unreal Engine 5.8 untuk Linux dari [unrealengine.com/linux](https://www.unrealengine.com/linux) (perlu akun Epic), lalu ekstrak ke `~/UnrealEngine/UE_5.8`.
+2. Naikkan batas inotify, karena editor memantau banyak file:
 
-Cara membuat build per OS (Windows, macOS, Linux, installer) ada di [BUILD.md](BUILD.md).
+   ```bash
+   echo fs.inotify.max_user_watches=524288 | sudo tee /etc/sysctl.d/90-unreal.conf
+   sudo sysctl --system
+   ```
 
-### Struktur repo
+3. Clone repo dan buka editor:
 
-| Path | Isi |
+   ```bash
+   sudo apt install git        # Fedora: sudo dnf install git
+   git clone https://github.com/hafidzrizqullahprasetya/griya-sunyata.git
+   cd griya-sunyata
+   Scripts/ue.sh
+   ```
+
+`Scripts/ue.sh` langsung menyalakan server MCP. Pembukaan pertama lama karena shader dikompilasi.
+
+### Nyalakan MCP untuk agent
+
+1. Opsional: pasang VibeUE ke `~/UnrealEngine/UE_5.8/Engine/Plugins/Marketplace/VibeUE` dan kompilasi sesuai [README VibeUE](https://github.com/kevinpbuckley/VibeUE). Tanpa VibeUE, `Scripts/ue.sh` tetap menyalakan tool MCP bawaan Unreal.
+2. Buka editor dengan `Scripts/ue.sh`. Variabel yang bisa diatur:
+
+   | Variabel | Default | Fungsi |
+   |---|---|---|
+   | `UE_ROOT` | `~/UnrealEngine/UE_5.8` | Folder engine |
+   | `UE_MCP_PORT` | `8765` | Port server MCP |
+   | `UE_PROFILE` | `1` | Profil ringan untuk grafis terintegrasi. Set `0` di GPU kuat, atau saat menguji tingkat Grafis |
+
+3. Tunggu sekitar 40 detik, lalu cek: `nc -z 127.0.0.1 8765 && echo siap`.
+
+Kalau keyboard tidak bisa dipakai di viewport sementara mouse jalan, tutup editor dan buka lagi lewat `Scripts/ue.sh`: script ini melepas input method IBus dari editor.
+
+### Pasang alat untuk agent
+
+| Alat | Perintah |
 |---|---|
-| `GriyaSunyata.uproject` | File proyek Unreal |
-| `Config/` | Pengaturan engine, input, packaging, dan tingkat grafis (`DefaultScalability.ini`) |
-| `Content/GriyaSunyata/` | Semua aset buatan kelompok: peta, Blueprint, UI, audio, model, material |
-| `Content/Variant_Horror`, `FirstPerson`, `LevelPrototyping`, `Characters` | Konten template Unreal yang menjadi parent. Jangan dihapus |
-| `Scripts/` | Script Python yang membangun level dan aset, script test, packaging, dan `ue.sh` |
-| `SourceAssets/` | Sumber aset sebelum diimpor: model `.glb`, tekstur, langit HDR, audio mentah, font |
-| `AGENTS.md` | Instruksi kerja untuk agent AI: arsitektur, alur puzzle, test, dan jebakan yang sudah ditemui |
-| `BUILD.md` | Packaging per OS |
-| `anti-slop/` | Laporan pemeriksaan UI dan teks dalam game |
+| uv (untuk Blender MCP) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` |
+| Codex CLI | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` |
+| Gemini CLI | `npm install -g @google/gemini-cli` (butuh Node.js 20+; paket distro sering lebih lama, pakai [nvm](https://github.com/nvm-sh/nvm) atau [fnm](https://github.com/Schniz/fnm)) |
+| Blender 5.3 (opsional) | Unduh tarball dari [blender.org](https://www.blender.org/download/) |
 
-Level dibangun ulang dari script (`Scripts/build_graybox.py`), bukan diedit manual. Kalau mau mengubah tata letak, ubah script-nya lalu jalankan lagi dari editor.
+Lanjutkan ke [Hubungkan agent AI](#hubungkan-agent-ai).
 
-## Pakai agent AI (Claude Code, Codex, Gemini CLI, dll)
+## Hubungkan agent AI
 
-Proyek ini dikerjakan bersama agent coding yang mengendalikan Unreal Editor dan Blender lewat [MCP](https://modelcontextprotocol.io). Repo sudah membawa konfigurasinya:
+Proyek ini dikerjakan bersama agent coding yang mengendalikan Unreal Editor dan Blender lewat [MCP](https://modelcontextprotocol.io). Langkah di bagian ini sama untuk Windows, macOS, dan Linux. Repo sudah membawa konfigurasinya:
 
 | Agent | Instruksi proyek | Konfigurasi MCP |
 |---|---|---|
@@ -103,42 +211,26 @@ Ada dua server MCP:
 
 | Nama | Alamat | Fungsi |
 |---|---|---|
-| `unreal` | `http://127.0.0.1:8765/mcp` | Server MCP bawaan Unreal 5.8 (plugin ModelContextProtocol dan EditorToolset) ditambah VibeUE. Agent bisa menjalankan Python di editor, mengedit Blueprint, material, widget, dan menjalankan Play In Editor |
+| `unreal` | `http://127.0.0.1:8765/mcp` | Server MCP bawaan Unreal 5.8 (plugin ModelContextProtocol dan EditorToolset), ditambah VibeUE kalau terpasang. Agent bisa menjalankan Python di editor, mengedit Blueprint, material, dan widget, serta menjalankan Play In Editor |
 | `blender` | `uvx mcp-for-blender` | Menghubungkan agent ke Blender yang sedang terbuka (addon di port 9876) |
 
-### 1. Siapkan Unreal Editor
+Server MCP Unreal hanya menerima koneksi dari komputer yang sama dan tanpa autentikasi. Jalankan agent di komputer yang sama dengan editor.
 
-1. Pasang plugin [VibeUE](https://github.com/kevinpbuckley/VibeUE) ke folder engine `Engine/Plugins/Marketplace/VibeUE`. Plugin ini opsional, tetapi banyak catatan di `AGENTS.md` memakai layanannya (BlueprintService, WidgetService, MaterialNodeService).
-2. Buka editor dengan server MCP menyala. Plugin sengaja tidak dicantumkan di `.uproject`, supaya anggota yang tidak memakai agent tetap bisa membuka proyek tanpa plugin tambahan.
+### Cara lain menyalakan MCP Unreal (tanpa launcher)
 
-   Linux:
+Aktifkan plugin **Unreal MCP** dan **Editor Tools** di **Edit, Plugins**, restart editor, lalu di **Edit, Editor Preferences, General, Model Context Protocol** nyalakan **Auto Start Server** dan ubah port ke **8765**. Port default Unreal adalah 8000, sedangkan konfigurasi di repo ini memakai 8765. Panduan resmi: [Unreal MCP in the Unreal Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor).
 
-   ```bash
-   Scripts/ue.sh
-   ```
+### Blender (opsional)
 
-   Windows (PowerShell, dari folder engine):
-
-   ```powershell
-   Engine\Binaries\Win64\UnrealEditor.exe C:\path\griya-sunyata\GriyaSunyata.uproject -EnablePlugins=ModelContextProtocol,EditorToolset,VibeUE -ModelContextProtocolStartServer -ModelContextProtocolPort=8765
-   ```
-
-   Cara lain: aktifkan plugin **Unreal MCP** dan **Editor Tools** di **Edit, Plugins**, restart editor, lalu nyalakan servernya. Panduan resmi: [Unreal MCP in the Unreal Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor).
-3. Tunggu sekitar 40 detik sampai server siap. Port harus sama dengan konfigurasi agent (8765). Kalau kamu mengganti port lewat `UE_MCP_PORT`, ubah juga ketiga file konfigurasi.
-
-### 2. Siapkan Blender (opsional)
-
-1. Pasang [uv](https://docs.astral.sh/uv/), karena server dijalankan dengan `uvx`.
-2. Unduh `addon.py` dari [blender-mcp](https://github.com/ahujasid/blender-mcp), lalu di Blender buka **Edit, Preferences, Add-ons, Install from Disk**.
+1. Pastikan uv sudah terpasang (`uvx --version`), karena server dijalankan dengan `uvx`.
+2. Unduh `addon.py` dari [blender-mcp](https://github.com/ahujasid/blender-mcp), lalu di Blender buka **Edit, Preferences, Add-ons**, menu panah kanan atas, **Install from Disk**.
 3. Di viewport tekan N, buka tab **MCP for Blender**, klik **Connect to MCP server**.
 
 Jangan buka Blender dan Unreal bersamaan di PC dengan RAM 16 GB atau kurang.
 
-### 3. Hubungkan agent
+### Claude Code
 
-Jalankan agent dari folder root repo ini, supaya instruksi dan konfigurasi proyek terbaca.
-
-#### Claude Code
+Dari folder repo:
 
 ```bash
 claude
@@ -153,7 +245,7 @@ claude mcp add --transport http unreal http://127.0.0.1:8765/mcp
 claude mcp add blender -e DISABLE_TELEMETRY=true -- uvx mcp-for-blender
 ```
 
-#### Codex CLI
+### Codex CLI
 
 ```bash
 codex
@@ -168,7 +260,7 @@ codex mcp add unreal --url http://127.0.0.1:8765/mcp
 codex mcp add blender --env DISABLE_TELEMETRY=true -- uvx mcp-for-blender
 ```
 
-#### Gemini CLI
+### Gemini CLI
 
 ```bash
 gemini
@@ -183,7 +275,7 @@ gemini mcp add --transport http unreal http://127.0.0.1:8765/mcp
 gemini mcp add -e DISABLE_TELEMETRY=true blender uvx mcp-for-blender
 ```
 
-#### Agent lain
+### Agent lain
 
 Kebanyakan agent lain membaca `AGENTS.md`. Untuk MCP-nya:
 
@@ -211,22 +303,41 @@ VS Code dengan GitHub Copilot, `.vscode/mcp.json`:
 
 Agent lain yang mendukung MCP: pakai alamat HTTP `http://127.0.0.1:8765/mcp` untuk Unreal dan perintah `uvx mcp-for-blender` untuk Blender.
 
-### 4. Contoh perintah ke agent
+### Contoh perintah ke agent
 
 - "Jalankan `Scripts/pie_playthrough.py` lewat MCP unreal dan laporkan hasilnya." Target 25 dari 25 cek lolos tanpa runtime error.
 - "Jalankan `Scripts/audit_collision.py`." Hasil yang benar `AUDIT OK`.
 - "Pindahkan petunjuk UV ke dinding kamar tidur lewat `Scripts/build_graybox.py`, lalu bangun ulang levelnya."
 - "Buat model lemari jati 1920-an di Blender dengan gaya `Scripts/blender/build_props.py`, ekspor ke `SourceAssets/Models/custom`, lalu impor ke Unreal."
 
+Beberapa script menyimpan path absolut PC pengembang di baris atasnya (`_HERE`, `ROOT`, `EXPORT_DIR`, `SAVE_FILE`). Minta agent menyesuaikannya dengan lokasi clone kamu sebelum menjalankan script itu.
+
 ### Kalau tidak tersambung
 
 | Gejala | Penyebab dan solusi |
 |---|---|
-| `unreal` gagal konek atau connection refused | Editor belum terbuka, belum 40 detik, atau dibuka tanpa flag MCP. Buka lewat `Scripts/ue.sh` atau perintah Windows di atas |
+| `unreal` gagal konek atau connection refused | Editor belum terbuka, belum 40 detik, atau dibuka tanpa MCP. Buka lewat `Scripts/ue.sh` (Linux, macOS) atau `Scripts\ue.bat` (Windows) |
+| `unreal` konek tetapi tool VibeUE tidak ada | VibeUE belum terpasang di engine. Launcher mencetak "VibeUE not installed" saat itu terjadi |
 | `blender` gagal konek | Blender belum terbuka, atau server addon belum dinyalakan (tab **MCP for Blender**, **Connect to MCP server**) |
-| `uvx: command not found` | uv belum terpasang, atau tidak ada di PATH yang dipakai agent. Pakai path lengkap, misalnya `~/.local/bin/uvx` |
+| `uvx: command not found` | uv belum terpasang, atau tidak ada di PATH yang dipakai agent. Pakai path lengkap, misalnya `~/.local/bin/uvx` (Linux, macOS) atau `%USERPROFILE%\.local\bin\uvx.exe` (Windows) |
 | Codex tidak memuat `.codex/config.toml` | Folder belum ditandai trusted. Pakai `codex mcp add` di atas |
 | Editor sangat lambat saat diuji agent | Editor turun ke sekitar 3 FPS kalau window-nya tidak fokus. Lihat catatan di `AGENTS.md` |
+
+## Struktur repo
+
+| Path | Isi |
+|---|---|
+| `GriyaSunyata.uproject` | File proyek Unreal |
+| `Config/` | Pengaturan engine, input, packaging, dan tingkat grafis (`DefaultScalability.ini`) |
+| `Content/GriyaSunyata/` | Semua aset buatan kelompok: peta, Blueprint, UI, audio, model, material |
+| `Content/Variant_Horror`, `FirstPerson`, `LevelPrototyping`, `Characters` | Konten template Unreal yang menjadi parent. Jangan dihapus |
+| `Scripts/` | Script Python yang membangun level dan aset, script test, packaging, dan launcher `ue.sh` / `ue.bat` |
+| `SourceAssets/` | Sumber aset sebelum diimpor: model `.glb`, tekstur, langit HDR, audio mentah, font |
+| `AGENTS.md` | Instruksi kerja untuk agent AI: arsitektur, alur puzzle, test, dan jebakan yang sudah ditemui |
+| `BUILD.md` | Packaging per OS dan installer Windows |
+| `anti-slop/` | Laporan pemeriksaan UI dan teks dalam game |
+
+Level dibangun ulang dari script (`Scripts/build_graybox.py`), bukan diedit manual. Kalau mau mengubah tata letak, ubah script-nya lalu jalankan lagi dari editor. Git LFS tidak diperlukan: tidak ada file di atas 50 MB.
 
 ## Tim
 
