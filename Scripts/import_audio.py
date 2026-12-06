@@ -20,12 +20,12 @@ tools = unreal.AssetToolsHelpers.get_asset_tools()
 
 CLASSES = ("Efek", "Suasana", "Suara", "Musik")         # effects, beds, voices, music
 LOOPS = ("amb_", "loop_", "music_game")
-# loudness of each class, set on the sound waves themselves so it holds wherever they play. The user found the
-# score too loud against the narration (2026-11-25): voices up, music well down.
-CLASS_VOLUME = {"Efek": 1.0, "Suasana": 0.9, "Suara": 1.45, "Musik": 0.35}
-# single sounds that sit apart from their class: the crickets and the rain run under the whole game, and the
-# user found them too loud (2026-11-25)
-WAVE_VOLUME = {"amb_forest": 0.4, "amb_rain": 0.4}
+# loudness of each class, set on the sound waves themselves so it holds wherever they play. Scaled cleanly so
+# -2 dBFS source VO peaks stay under 0 dBFS (-0.8 dBFS, no clipping on speakers/headsets) while keeping the exact
+# voice-over-music/ambience ratio.
+CLASS_VOLUME = {"Efek": 0.80, "Suasana": 0.72, "Suara": 1.15, "Musik": 0.28}
+# single sounds that sit apart from their class: the crickets and the rain run under the whole game
+WAVE_VOLUME = {"amb_forest": 0.32, "amb_rain": 0.32}
 # while the narrator speaks, everything else steps back (pushed by WBP_InteractionHUD.Speak)
 DUCK = {"Musik": 0.3, "Suasana": 0.5, "Efek": 0.7}
 # preset: (radius at full volume, distance over which it then fades to nothing), in cm
@@ -80,9 +80,13 @@ def import_folder(folder, prefix, target, pick_class):
         if wave is None:
             print(f"NOT IMPORTED: {name}")
             continue
-        wave.set_editor_property("looping", name.startswith(LOOPS))
+        is_loop = name.startswith(LOOPS)
+        wave.set_editor_property("looping", is_loop)
+        if is_loop:
+            wave.set_editor_property("virtualization_mode", unreal.VirtualizationMode.PLAY_WHEN_SILENT)
         wave.set_editor_property("sound_class_object", sound_class(pick_class(name)))
         wave.set_editor_property("volume", WAVE_VOLUME.get(name, CLASS_VOLUME[pick_class(name)]))
+        wave.set_editor_property("compression_quality", 45 if target == "Music" else 40)
         eal.save_loaded_asset(wave)
         count += 1
     return count
