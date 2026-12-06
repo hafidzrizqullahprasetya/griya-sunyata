@@ -33,9 +33,9 @@ if [ -f "$UE/Engine/Plugins/Marketplace/VibeUE/VibeUE.uplugin" ] || [ -f "$ROOT/
 else
   echo "VibeUE not installed: starting with Unreal's own MCP tools only." >&2
 fi
-# Performance profile for an integrated GPU (Vega 7: about 33 FPS instead of 13). Console commands outrank the
-# game's own "Grafis" levels, so test those levels with UE_PROFILE=0.
-PROFILE=("-execcmds=r.AntiAliasingMethod 2, r.ScreenPercentage 70, sg.GlobalIlluminationQuality 2, sg.ShadowQuality 2, sg.EffectsQuality 2")
+# Performance profile for an integrated GPU (Vega 7: disables Lumen GI/SSR while keeping sharp textures and torch shadows
+# from DefaultScalability.ini @0). Console commands outrank the game's own "Grafis" levels, so test those with UE_PROFILE=0.
+PROFILE=("-execcmds=r.AntiAliasingMethod 2, r.ScreenPercentage 75, sg.GlobalIlluminationQuality 0, sg.ReflectionQuality 0, sg.ShadowQuality 0, sg.EffectsQuality 0, sg.ViewDistanceQuality 0, sg.TextureQuality 0")
 [ "${UE_PROFILE:-$DEFAULT_PROFILE}" = "0" ] && PROFILE=()
 exec "$EDITOR" "$PROJECT" "$@" \
   -EnablePlugins="$PLUGINS" \
