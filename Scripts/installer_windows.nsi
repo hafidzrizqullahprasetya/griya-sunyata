@@ -46,8 +46,8 @@ Section "Griya Sunyata"
   CreateShortcut "$SMPROGRAMS\Griya Sunyata\Hapus Griya Sunyata.lnk" "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\GriyaSunyata" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "Griya Sunyata"
-  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "1.0.0"
-  WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "Kelompok 4 TRPL UGM"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "1.1.0"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "Kelompok 1 TRPL UGM"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
