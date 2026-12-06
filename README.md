@@ -341,7 +341,7 @@ Level dibangun ulang dari script (`Scripts/build_graybox.py`), bukan diedit manu
 
 ## Tim
 
-Kelompok 4 TRPL, kelas PL5A1:
+Kelompok 1 TRPL, kelas PL5A1:
 
 | Nama | Peran |
 |---|---|
@@ -357,7 +357,6 @@ Game Design Document: [uts-kelompok/Game_Design_Document.pdf](https://github.com
 - Model lengan "FPS Arms" oleh HuskySkullz (Sketchfab), CC BY 4.0. Lihat `SourceAssets/Models/fps_arms_huskyskull/LICENSE.md`.
 - Model, tekstur, dan langit HDR dari [Poly Haven](https://polyhaven.com), CC0.
 - Font TeX Gyre Pagella, TeX Gyre Chorus, dan Latin Modern Mono, GUST Font License. Lihat `SourceAssets/Fonts/README.md`.
-- Efek suara, musik, dan suara narator dibuat dengan ElevenLabs.
 - Konten template dan engine dari Unreal Engine, mengikuti Unreal Engine EULA.
 
-Kode dan aset buatan kelompok belum diberi lisensi terbuka, jadi hak ciptanya tetap milik Kelompok 4. Aset pihak ketiga di atas mengikuti lisensinya masing-masing.
+Kode dan aset buatan kelompok belum diberi lisensi terbuka, jadi hak ciptanya tetap milik Kelompok 1. Aset pihak ketiga di atas mengikuti lisensinya masing-masing.
