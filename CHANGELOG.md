@@ -9,7 +9,7 @@ Catatan perubahan rilis Griya Sunyata: The Haunting Room Escape.
 - Skenario uji otomatis menyeluruh di `Scripts/pie_playthrough.py` (80 skenario lulus, mencakup jalur penuh, kasus negatif, checkpoint, dan tiga ending).
 
 ### Changed
-- Menonaktifkan Ray Tracing, SkinCache, Nanite pada 69 static mesh, serta sekitar 40 plugin engine yang tidak dipakai agar ukuran proyek, waktu cook, dan beban GPU terintegrasi lebih ringan.
+- Menonaktifkan Ray Tracing, SkinCache, serta Nanite pada 69 static mesh agar ukuran paket, waktu cook, dan beban GPU terintegrasi lebih ringan tanpa mengubah arsitektur 100% Blueprint.
 - Mengganti target shader Linux dari `SF_VULKAN_SM6` ke `SF_VULKAN_SM5` agar berjalan di lebih banyak GPU Vulkan (termasuk iGPU Vega 7) tanpa mem-package shader SM6 ganda.
 - Mendeduplikasi tekstur tangan orang pertama (menghapus 7 tekstur ganda) dan membatasi resolusi tekstur tangan serta langit malam ke 1K-2K.
 - Memperbarui profil iGPU di `Scripts/ue.sh` dan membatasi folder cook (`Developers` dan `Collections` dikecualikan).
