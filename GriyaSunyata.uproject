@@ -80,10 +80,6 @@
 			"Enabled": false
 		},
 		{
-			"Name": "Synthesis",
-			"Enabled": false
-		},
-		{
 			"Name": "ResonanceAudio",
 			"Enabled": false
 		},
