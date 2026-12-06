@@ -1,6 +1,6 @@
 # Griya Sunyata: The Haunting Room Escape
 
-Game horor escape room first-person, dibuat dengan Unreal Engine 5.8 memakai Blueprint saja (tanpa C++). Prototipe UTS Praktikum Pengembangan Game, Kelompok 4 TRPL kelas PL5A1.
+Game horor escape room first-person, dibuat dengan Unreal Engine 5.8 memakai Blueprint saja (tanpa C++). Proyek Praktikum Pengembangan Game, Kelompok 1 TRPL kelas PL5A1.
 
 Kamu terjebak di Griya Sunyata, rumah Indis yang selesai dibangun tahun 1928 dan ditinggalkan sejak 1988, saat hujan badai. Berbekal senter, kamu membaca surat dan catatan harian, memecahkan teka-teki dari ruang ke ruang, dan mencari jalan keluar sebelum lonceng tengah malam berdentang. Sementara itu kuntilanak penghuni rumah muncul di lorong dan kamar, dan kewarasanmu terus terkikis.
 
