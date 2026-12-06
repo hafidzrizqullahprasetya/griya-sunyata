@@ -75,6 +75,31 @@ def import_hands():
             EAL.save_loaded_asset(mi, only_if_is_dirty=False)
         EAL.save_loaded_asset(sm, only_if_is_dirty=False)
         print(name, "triangles", sm.get_num_triangles(0))
+    # Share one set of 5 textures between hand_torch and hand_right (the glTF imports duplicate them 2-3x)
+    tex_dir = f"{MODEL_DIR}/hand_torch/Textures"
+    shared = {k: unreal.load_asset(f"{tex_dir}/{k}") for k in ("Image_0", "Image_1", "Image_2", "Image_3", "Image_4")}
+    if all(shared.values()):
+        for mat_path, params in (
+            (f"{MODEL_DIR}/hand_torch/Materials/Material_022",
+             {"NormalTexture": shared["Image_1"], "OcclusionTexture": shared["Image_0"], "MetallicRoughnessTexture": shared["Image_0"]}),
+            (f"{MODEL_DIR}/hand_right/Materials/Material_017",
+             {"BaseColorTexture": shared["Image_2"], "OcclusionTexture": shared["Image_3"], "MetallicRoughnessTexture": shared["Image_3"], "NormalTexture": shared["Image_4"]}),
+            (f"{MODEL_DIR}/hand_right/Materials/Material_022",
+             {"NormalTexture": shared["Image_1"], "OcclusionTexture": shared["Image_0"], "MetallicRoughnessTexture": shared["Image_0"]}),
+        ):
+            mi = unreal.load_asset(mat_path)
+            if mi:
+                for pname, tex in params.items():
+                    MEL.set_material_instance_texture_parameter_value(mi, pname, tex)
+                MEL.update_material_instance(mi)
+                EAL.save_loaded_asset(mi, only_if_is_dirty=False)
+        for dup in (f"{tex_dir}/Image_01", f"{tex_dir}/Image_11",
+                    *(f"{MODEL_DIR}/hand_right/Textures/{k}" for k in ("Image_01", "Image_11", "Image_2", "Image_3", "Image_4"))):
+            if EAL.does_asset_exist(dup):
+                EAL.delete_asset(dup)
+        for k, cap in (("Image_0", 1024), ("Image_1", 1024), ("Image_2", 2048), ("Image_3", 1024), ("Image_4", 1024)):
+            shared[k].set_editor_property("max_texture_size", cap)
+            EAL.save_loaded_asset(shared[k], only_if_is_dirty=False)
 
 
 def lens_material():

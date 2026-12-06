@@ -48,6 +48,11 @@ def import_models():
         mesh = unreal.load_asset(f"{MODEL_DIR}/{name}/StaticMeshes/{name}")
         if mesh is None:
             raise RuntimeError(f"model did not import: {name}")
+        nanite = mesh.get_editor_property("nanite_settings")
+        if nanite.enabled:
+            nanite.enabled = False
+            smes.set_nanite_settings(mesh, nanite, True)
+            EAL.save_loaded_asset(mesh, only_if_is_dirty=False)
         if name in LODS:
             options = unreal.StaticMeshReductionOptions()
             options.reduction_settings = [unreal.StaticMeshReductionSettings(percent_triangles=p, screen_size=s)
@@ -375,6 +380,7 @@ def sky_material():
     tex = unreal.load_asset(f"{TEX_DIR}/T_Sky_Night")
     tex.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)   # no seam where u wraps
     tex.set_editor_property("srgb", False)
+    tex.set_editor_property("max_texture_size", 2048)
     EAL.save_asset(f"{TEX_DIR}/T_Sky_Night", only_if_is_dirty=False)
     mat, fresh = _new_material("M_Griya_Sky")
     if fresh:
